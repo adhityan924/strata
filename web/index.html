@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strata · Document search</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css?v=32">
+<script type="module" src="app.js?v=32"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="mark.svg" width="32" height="32" alt="">Strata</div>
+  <nav aria-label="Workspace">
+    <button id="askTab" aria-pressed="true">Ask</button>
+    <button id="libraryTab" aria-pressed="false">Library <span id="total"></span></button>
+  </nav>
+  <button id="models">Local models</button>
+  <label class="role">View as
+    <select aria-label="View as" id="role">
+      <option value="operator">Operator</option>
+      <option value="reader">Reader</option>
+    </select>
+  </label>
+</header>
+<div id="alert" role="alert" hidden></div>
+<main>
+  <section id="search">
+    <div class="intro">
+      <svg class="ridges" aria-hidden="true" viewBox="0 0 520 128" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d5ede3"/><stop offset="1" stop-color="#ffeac4"/></linearGradient>
+          <linearGradient id="pine"><stop stop-color="#072e30"/><stop offset="1" stop-color="#155952"/></linearGradient>
+        </defs>
+        <rect width="520" height="128" fill="url(#sky)"/>
+        <circle cx="371" cy="63" r="44" fill="#fff5d6"/>
+        <circle cx="371" cy="63" r="34" fill="#ffbe7c"/>
+        <path fill="#b3d4c5" d="M0 54L75 69 123 40 169 65 235 35 319 82 359 61 378 73 467 37 520 58V128H0Z"/>
+        <path fill="#79afa0" d="M0 75L38 55 117 82 176 65 269 94 303 73 361 88 456 60 520 81V128H0Z"/>
+        <path fill="#368479" d="M0 59Q60 101 154 88T309 99Q350 107 417 88T520 67V128H0Z"/>
+        <path fill="url(#pine)" d="M0 76Q48 88 91 101T211 108Q277 99 333 115L520 81V128H0Z"/>
+        <path fill="#062e31" d="M520 68L491 83 485 76 477 91 461 94 456 83 450 96 436 101 432 94 428 104Q362 113 338 128H520Z"/>
+        <path stroke="#366b63" fill="none" d="M267 28q6-2 11 3 4-6 11-6m7 19q4-2 7 2 3-5 8-5"/>
+      </svg>
+      <div class="row">
+        <h1>Ask your <em>library</em></h1>
+        <button class="quiet" id="reload" aria-label="Refresh library" title="Refresh library">
+          <svg viewBox="0 0 24 24"><path d="M21 11A9 9 0 1 0 19 18M21 4v7h-7"/></svg>
+        </button>
+      </div>
+      <form id="questionForm">
+        <input type="search" id="question" maxlength="500" aria-label="Question" placeholder="Ask about a document…" value="How many tokens can a prompt contain?" required autocomplete="off">
+        <button class="primary" id="submit" title="Ask question" aria-label="Ask question">
+          <svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+        </button>
+      </form>
+      <div id="progress" role="status"></div>
+      <div id="response" hidden>
+        <div class="row">
+          <h2 id="answerHeading"></h2>
+          <span id="timing"></span>
+        </div>
+        <p id="answer"></p>
+        <button id="citation"></button>
+      </div>
+    </div>
+    <div id="passages" hidden>
+      <div class="row">
+        <h2 id="matches"></h2>
+        <button class="quiet" id="ranking">
+          <svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h13M3 19h7"/></svg>Inspect scores
+        </button>
+      </div>
+      <div id="results"></div>
+    </div>
+  </section>
+  <section id="library" hidden>
+    <div class="row">
+      <h1>Library</h1>
+      <button class="primary" id="create">Add document</button>
+    </div>
+    <p class="note">Active revisions visible to the selected role.</p>
+    <div id="files"></div>
+  </section>
+  <section id="viewer" aria-label="Source reader">
+    <div id="empty">Select a passage to view its source.</div>
+    <div id="reader" hidden>
+      <div class="bar row">
+        <div class="row">
+          <svg viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM13 2v6h6M8 12h8m-8 4h5"/></svg>
+          <h2 id="sourceLabel">Source</h2>
+        </div>
+        <div class="row" id="pager">
+          <button class="quiet" id="previous" aria-label="Previous passage" title="Previous passage (Left arrow)" aria-keyshortcuts="ArrowLeft"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+          <span id="position" role="status"></span>
+          <button class="quiet" id="next" aria-label="Next passage" title="Next passage (Right arrow)" aria-keyshortcuts="ArrowRight"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+        </div>
+        <div id="actions" class="row">
+          <button class="quiet danger" id="remove">Delete</button>
+          <button id="revise">Edit revision</button>
+        </div>
+      </div>
+      <article>
+        <div class="fold" aria-hidden="true"></div>
+        <div class="paperhead">
+          <div class="row stamp"><span id="revision"></span><span id="date"></span></div>
+          <h2 id="documentTitle"></h2>
+          <div id="reference"></div>
+        </div>
+        <div id="lines" tabindex="0" role="region" aria-label="Document text"></div>
+      </article>
+      <div class="meta" id="stats"></div>
+    </div>
+  </section>
+</main>
+<dialog id="info" aria-labelledby="infoTitle">
+  <div class="row"><h2 id="infoTitle"></h2><button class="close">Close</button></div>
+  <div id="details"></div>
+</dialog>
+<dialog id="editor" aria-labelledby="editTitle">
+  <div class="row"><h2 id="editTitle"></h2><button class="close">Cancel</button></div>
+  <form id="editForm">
+    <label>Title<input id="title" required maxlength="120"></label>
+    <label>Visible to<select id="access">
+      <option value="operator">Operators only</option>
+      <option value="reader">Readers and operators</option>
+    </select></label>
+    <label>Load a text or Markdown file<input id="file" type="file" accept=".txt,.md,text/plain,text/markdown"></label>
+    <label>Document text<textarea required id="content" maxlength="50000" rows="8"></textarea></label>
+    <p class="note">Publish redacted material only. Check sensitive details yourself. Automatic masking can miss information.</p>
+    <p class="danger" role="alert" id="editError"></p>
+    <button type="submit" class="primary" id="publish">Publish revision</button>
+  </form>
+</dialog>
+<dialog id="confirm" aria-labelledby="deleteTitle">
+  <h2 id="deleteTitle">Delete document?</h2>
+  <p id="warning"></p>
+  <p class="danger" role="alert" id="deleteError"></p>
+  <div class="row"><button class="close" autofocus>Cancel</button><button id="commitDelete">Delete document</button></div>
+</dialog>
+</body>
+</html>
