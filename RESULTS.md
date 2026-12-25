@@ -25,3 +25,15 @@ The 13 automated tests cover storage, masking, access change during generation, 
 ## Walkthrough regression
 
 The initial results above predate the sentence check. The updated evaluator passed 9/9 development and 12/12 additional cases. All 16 supported answers appeared in the top passage, and five unsupported questions were declined. Top-passage counts were unchanged. The previous observation-weight miss now returns the exact 25% sentence. This is a regression set used during development, not an independent estimate of future accuracy. The single-token memory paraphrase is covered separately in the 15-test suite.
+
+## Do boundaries change retrieval?
+
+On 16 answerable questions, count the first passage containing the expected phrase.
+
+| Passages | Keyword | Vector | Fused ranks | Reranked |
+| --- | ---: | ---: | ---: | ---: |
+| 33 fixed windows of up to 40 words | 11 | 12 | 12 | 15 |
+| 42 windows with 10 words of overlap | 8 | 10 | 12 | 12 |
+| 21 structured passages | 13 | 11 | 13 | 16 |
+
+The comparison searches the full corpus for keyword and vector baselines, breaking fusion ties in source order before reranking. Earlier walkthrough figures selected the top examples within an already reranked candidate list, which can change ties. Overlap added nine passages and lost three reranked hits here. That difference may change with other documents or window lengths. See [comparison.json](comparison.json) for every miss.

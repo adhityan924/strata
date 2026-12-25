@@ -1,0 +1,108 @@
+{
+  "fixed_40": {
+    "passages": 33,
+    "questions": 16,
+    "hits": {
+      "keyword": 11,
+      "vector": 12,
+      "fusion": 12,
+      "reranked": 15
+    },
+    "misses": {
+      "keyword": [
+        "How many tokens can a prompt contain?",
+        "What does the health endpoint return?",
+        "When can a rollback be approved?",
+        "When is a waiting request rejected?",
+        "Which HTTP status means an unsupported content type?"
+      ],
+      "vector": [
+        "How many tokens can a prompt contain?",
+        "How does the solver refine the time of contact?",
+        "Where is the last applied command recorded?",
+        "Who owns the decision on a rollback?"
+      ],
+      "fusion": [
+        "How many tokens can a prompt contain?",
+        "How does the solver refine the time of contact?",
+        "When is a waiting request rejected?",
+        "Who owns the decision on a rollback?"
+      ],
+      "reranked": [
+        "When is a waiting request rejected?"
+      ]
+    }
+  },
+  "overlap_40_10": {
+    "passages": 42,
+    "questions": 16,
+    "hits": {
+      "keyword": 8,
+      "vector": 10,
+      "fusion": 12,
+      "reranked": 12
+    },
+    "misses": {
+      "keyword": [
+        "How many tokens can a prompt contain?",
+        "What does the health endpoint return?",
+        "How does the controller choose thrust?",
+        "When can a rollback be approved?",
+        "How does the solver refine the time of contact?",
+        "When is a waiting request rejected?",
+        "Which HTTP status means an unsupported content type?",
+        "Who owns the decision on a rollback?"
+      ],
+      "vector": [
+        "How many tokens can a prompt contain?",
+        "How does the controller choose thrust?",
+        "How does the solver refine the time of contact?",
+        "Where is the last applied command recorded?",
+        "How much weight does the latest observation get?",
+        "Who owns the decision on a rollback?"
+      ],
+      "fusion": [
+        "How many tokens can a prompt contain?",
+        "How does the controller choose thrust?",
+        "How does the solver refine the time of contact?",
+        "Who owns the decision on a rollback?"
+      ],
+      "reranked": [
+        "How many tokens can a prompt contain?",
+        "How does the controller choose thrust?",
+        "How does the solver refine the time of contact?",
+        "Who owns the decision on a rollback?"
+      ]
+    }
+  },
+  "sections": {
+    "passages": 21,
+    "questions": 16,
+    "hits": {
+      "keyword": 13,
+      "vector": 11,
+      "fusion": 13,
+      "reranked": 16
+    },
+    "misses": {
+      "keyword": [
+        "How many tokens can a prompt contain?",
+        "When can a rollback be approved?",
+        "Which HTTP status means an unsupported content type?"
+      ],
+      "vector": [
+        "How many tokens can a prompt contain?",
+        "How does the controller choose thrust?",
+        "Where is the last applied command recorded?",
+        "How much weight does the latest observation get?",
+        "What is the maximum output token limit?"
+      ],
+      "fusion": [
+        "How many tokens can a prompt contain?",
+        "How does the controller choose thrust?",
+        "Which HTTP status means an unsupported content type?"
+      ],
+      "reranked": []
+    }
+  }
+}

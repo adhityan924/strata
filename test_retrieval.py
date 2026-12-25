@@ -86,3 +86,12 @@ class LiveRetrieval(TestCase):
             return "256 tokens"
         with patch.object(self.models, "generate", side_effect=revoke), self.assertRaises(Conflict):
             ask(store, self.models, "reader", "How many tokens can a prompt contain?")
+
+
+class WindowTests(TestCase):
+    def test_overlap_and_last_fragment(self):
+        from compare import windows
+        self.assertEqual(list(windows("a b c d e f", 4, 2)), ["a b c d", "c d e f"])
+        self.assertEqual(list(windows("a b c", 2, 0)), ["a b", "c"])
+        with self.assertRaises(ValueError):
+            list(windows("a", 2, 2))

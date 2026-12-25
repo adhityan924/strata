@@ -1,5 +1,7 @@
 # Strata
 
+[Compare chunking and retrieval](https://adhityan924.github.io/#case/strata) | [Measured results](RESULTS.md)
+
 **Can you still trust an answer after its source changes?** I built a retrieval-augmented generation workbench for inspecting the exact lines behind a claim. You can change a manual, revoke access or remove it and see how those actions affect the answer.
 
 ![A local answer with its matching passage, revision and line numbers](docs/cache.jpg)
@@ -40,3 +42,9 @@ Open [Strata](http://127.0.0.1:3013/). Stop with Control-C. The role selector de
 
 [Walkthrough and API](GUIDE.md) · [Architecture](DESIGN.md) · [Results and limitations](RESULTS.md)
 
+
+## Compare chunking and retrieval
+
+Run `.venv/bin/python compare.py` with the verified model files present. This offline experiment uses only the four bundled manuals. It prints top-passage hit counts on the 16 answerable evaluation questions. It never reads a saved user index. [Results](comparison.json) include the number of passages and the misses for each approach.
+
+The experiment compares 40-word windows, 40-word windows with 10 words repeated and the section-aware parser. Windows use the document title for context. Structured passages use their section heading. Keyword and vector scores use the full collection. The cross-encoder reads the top 20 fused candidates. A hit means the expected phrase occurs in the first excerpt after whitespace normalization. Larger passages have more room for a match. This test measures evidence location. For answer verification and refusal checks, see evaluate.py.
